@@ -20,6 +20,31 @@ function closeMainNav(restoreFocus = false) {
   }
 }
 
+if (document.body.classList.contains("home-page")) {
+  const main = document.querySelector("main");
+  const order = [
+    "about",
+    "activities",
+    "services",
+    "packages",
+    "treks",
+    "bird-watching",
+    "reviews",
+    "gallery",
+    "whyme",
+    "custom-tours",
+    "environmental-rules",
+    "contact",
+    "faq"
+  ];
+  if (main) {
+    order.forEach(id => {
+      const section = document.getElementById(id);
+      if (section) main.appendChild(section);
+    });
+  }
+}
+
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
     const open = mainNav.classList.toggle("open");
@@ -51,8 +76,8 @@ if (menuToggle && mainNav) {
   document.addEventListener("click", event => {
     if (
       mainNav.classList.contains("open") &&
-      !mainNav.contains(event.target) &&
-      !menuToggle.contains(event.target)
+      !event.composedPath().includes(mainNav) &&
+      !event.composedPath().includes(menuToggle)
     ) {
       closeMainNav();
     }
@@ -554,3 +579,74 @@ document.addEventListener("keydown", e => {
     closeMainNav(true);
   }
 });
+
+document.querySelectorAll(".nav-dropdown-toggle").forEach(toggle => {
+  const dropdown = toggle.closest(".nav-dropdown");
+  if (toggle.dataset.dropdownReady) return;
+  toggle.dataset.dropdownReady = "true";
+  toggle.addEventListener("click", event => {
+    event.stopPropagation();
+    const open = dropdown.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  dropdown.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      dropdown.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
+});
+
+document.addEventListener("click", event => {
+  document.querySelectorAll(".nav-dropdown.open").forEach(dropdown => {
+    if (!dropdown.contains(event.target)) {
+      dropdown.classList.remove("open");
+      dropdown.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+    }
+  });
+});
+
+const existingNav = document.getElementById("mainNav");
+if (existingNav) {
+  const homePrefix = document.body.classList.contains("home-page") ? "" : "index.html";
+  let dropdown = existingNav.querySelector(".nav-dropdown");
+  if (!dropdown) {
+    dropdown = document.createElement("div");
+    dropdown.className = "nav-dropdown";
+    dropdown.innerHTML = `<button class="nav-dropdown-toggle" type="button" aria-expanded="false">ACTIVITIES <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="nav-dropdown-menu"><a href="adventure-tourism.html">Adventure Tourism</a><a href="nature-wildlife-tourism.html">Nature and Wildlife Tourism</a><a href="astro-tourism.html">Astro Tourism</a><a href="rural-cultural-tourism.html">Rural and Cultural Tourism</a><a href="educational-tourism.html">Educational Tourism</a><a href="environmental-rules.html">Environmental Rules</a></div>`;
+  }
+
+  const firstTreks = Array.from(existingNav.querySelectorAll("a")).find(link =>
+    (link.getAttribute("href") || "").includes("#treks") ||
+    (link.getAttribute("href") || "").includes("treks.html")
+  );
+
+  if (dropdown.parentElement !== existingNav || !dropdown.previousElementSibling?.textContent?.includes("OUR TEAM")) {
+    if (dropdown.parentElement !== existingNav && firstTreks) existingNav.insertBefore(dropdown, firstTreks);
+  }
+
+  if (!Array.from(existingNav.querySelectorAll("a")).some(link => (link.textContent || "").trim().toUpperCase() === "SERVICES")) {
+    const services = document.createElement("a");
+    services.href = `${homePrefix}#services`;
+    services.textContent = "SERVICES";
+    existingNav.insertBefore(services, firstTreks || existingNav.lastElementChild);
+  }
+  if (!Array.from(existingNav.querySelectorAll("a")).some(link => (link.textContent || "").trim().toUpperCase() === "PACKAGES")) {
+    const packages = document.createElement("a");
+    packages.href = `${homePrefix}#packages`;
+    packages.textContent = "PACKAGES";
+    existingNav.insertBefore(packages, firstTreks || existingNav.lastElementChild);
+  }
+
+  const dropdownToggle = dropdown.querySelector(".nav-dropdown-toggle");
+  if (dropdownToggle && !dropdownToggle.dataset.dropdownReady) {
+    dropdownToggle.dataset.dropdownReady = "true";
+    dropdownToggle.addEventListener("click", event => {
+      event.stopPropagation();
+      const open = dropdown.classList.toggle("open");
+      dropdownToggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+}
+

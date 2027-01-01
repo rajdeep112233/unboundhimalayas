@@ -4103,6 +4103,128 @@ video-modal,
   }
 }
 
+/* New tourism, package and responsibility sections */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle {
+  border: 0; background: transparent; color: var(--muted); font: 700 12px "Manrope", sans-serif;
+  letter-spacing: .08em; cursor: pointer; padding: 8px 4px; display: flex; align-items: center; gap: 6px;
+}
+.nav-dropdown-menu {
+  position: absolute; top: calc(100% + 14px); left: 0; min-width: 250px; z-index: 30;
+  display: none; padding: 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: #10281e; box-shadow: 0 18px 40px var(--shadow);
+}
+.nav-dropdown.open .nav-dropdown-menu { display: grid; }
+.nav-dropdown-menu a { padding: 10px 12px !important; border-radius: 7px; white-space: nowrap; }
+.nav-dropdown-menu a:hover { background: var(--panel-2); }
+
+.experience-grid, .service-grid, .package-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+}
+.experience-card, .service-card, .package-card, .build-trip-card,
+.environmental-summary-card, .responsibility-card, .shared-responsibilities {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+}
+.experience-card { overflow: hidden; }
+.experience-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.experience-card > div { padding: 22px; }
+.experience-card > div > i, .service-card > i, .package-card > i,
+.build-trip-card > i, .environmental-summary-card > i {
+  color: var(--orange-light); font-size: 22px;
+}
+.experience-card h3, .service-card h3, .package-card h3, .build-trip-card h3,
+.environmental-summary-card h2 { color: var(--text); margin: 10px 0 8px; font-family: "Manrope", sans-serif; }
+.experience-card p, .service-card p, .package-card p, .build-trip-card p,
+.environmental-summary-card p { color: var(--muted); line-height: 1.7; }
+.service-card, .package-card { min-height: 240px; padding: 22px; display: flex; flex-direction: column; }
+.service-card a, .package-card a { margin-top: auto; color: var(--orange-light); font-weight: 800; text-decoration: none; }
+.package-card span { color: var(--orange-light); font-size: 13px; font-weight: 700; margin: 12px 0; }
+.build-trip-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin-top: 18px; padding: 20px 22px; }
+.environmental-summary-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; padding: 26px; }
+.environmental-summary-card h2 { margin: 5px 0; }
+.environmental-summary-card > i { font-size: 32px; }
+.team-responsibilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.responsibility-card { padding: 24px; }
+.responsibility-card h2 { font-family: "Manrope", sans-serif; color: var(--text); }
+.responsibility-card ul { columns: 2; gap: 22px; padding-left: 18px; color: var(--muted); }
+.responsibility-card li { margin-bottom: 8px; break-inside: avoid; }
+.shared-responsibilities { margin-top: 18px; padding: 24px; }
+.responsibility-phase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.responsibility-phase-grid article { padding: 18px; border: 1px solid var(--line); border-radius: 10px; }
+.responsibility-phase-grid i { color: var(--orange-light); }
+.responsibility-phase-grid h3 { color: var(--text); }
+.responsibility-phase-grid p { color: var(--muted); line-height: 1.7; }
+.experience-hero { min-height: 360px; display: flex; align-items: end; background-size: cover; background-position: center; position: relative; }
+.experience-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,20,13,.92), rgba(5,20,13,.25)); }
+.experience-hero .container { position: relative; z-index: 1; padding-bottom: 48px; }
+.experience-hero h1 { color: white; font-size: clamp(2.2rem, 6vw, 4.5rem); margin: 8px 0; }
+.experience-content-grid, .rules-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.experience-panel, .rule-card { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.experience-panel h2, .rule-card h2 { color: var(--text); }
+.experience-panel ul, .rule-card ul { color: var(--muted); line-height: 1.9; }
+.package-choice-grid, .program-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.package-choice, .program-card { padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+
+.booking-mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+.booking-mode-option { display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: rgba(18,51,38,.5); }
+.booking-mode-option input { accent-color: var(--orange-light); }
+.custom-activities-grid, .educational-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.custom-activity { display: flex; gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.booking-extra-section { margin: 18px 0; padding: 18px; border: 1px solid var(--line); border-radius: 10px; }
+.booking-extra-section[hidden] { display: none; }
+.booking-summary dl div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.booking-summary dd { margin: 0; color: var(--soft); }
+.alcohol-notice { border: 1px solid rgba(220, 140, 100, .45); border-radius: 8px; padding: 12px; color: #f1d2bd; background: rgba(155,106,71,.14); font-weight: 700; }
+
+.main-nav {
+  min-width: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.main-nav .nav-dropdown {
+  flex: 0 0 auto;
+}
+
+.main-nav .nav-dropdown-menu {
+  z-index: 1200;
+}
+
+@media (max-width: 1366px) and (min-width: 1101px) {
+  .main-nav {
+    gap: 10px;
+  }
+  .main-nav a,
+  .nav-dropdown-toggle {
+    font-size: 10.5px;
+  }
+  .main-nav .nav-cta {
+    padding-inline: 12px;
+  }
+}
+
+.content-section,
+.booking-section,
+.contact-section {
+  scroll-margin-top: 82px;
+}
+
+@media (max-width: 1024px) {
+  .experience-grid, .service-grid, .package-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-dropdown-menu { position: static; min-width: 100%; margin: 4px 0 8px; box-shadow: none; }
+}
+@media (max-width: 768px) {
+  .experience-grid, .service-grid, .package-grid, .team-responsibilities,
+  .responsibility-phase-grid, .experience-content-grid, .rules-grid,
+  .package-choice-grid, .program-grid, .booking-mode-grid,
+  .custom-activities-grid, .educational-fields-grid { grid-template-columns: 1fr; }
+  .build-trip-card, .environmental-summary-card { grid-template-columns: 1fr; }
+  .responsibility-card ul { columns: 1; }
+  .booking-summary dl div { grid-template-columns: 120px 1fr; }
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; padding: 12px 10px; }
+}
+
 @media (max-width: 560px) {
   body {
     overflow-x: hidden;
